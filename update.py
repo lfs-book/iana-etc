@@ -234,7 +234,7 @@ def main() -> None:
 
     version = max(services_xml_date, protocols_xml_date).strftime("%Y%m%d")
 
-    name = "iana-etc-%s" % version
+    name = "iana-etc-lfs-%s" % version
     tarball = os.path.join(dest, "dist", name + ".tar.gz")
     with tarfile.open(tarball, "w:gz") as tar:
         add_entry(tar, name, services_xml)
@@ -243,7 +243,7 @@ def main() -> None:
         add_entry(tar, name, protocols_file)
 
     with atomic_write(
-        os.path.join(dest, "dist/iana-etc-%s.tar.gz.sha256" % version)
+        os.path.join(dest, "dist/iana-etc-lfs-%s.tar.gz.sha256" % version)
     ) as f:
         f.write(compute_sha256(tarball))
 
